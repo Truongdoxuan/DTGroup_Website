@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Layout Demo</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+
+<header class="top-header">
+    <div>
+        <img class="logo-icon" th:src="@{/img/logoDT.png}" alt="logo">
+    </div>
+    <!-- Nút Hamburger (KHÔNG cần nằm trong sidebar) -->
+    <div class="auth-links">
+        <a href="#">Đăng nhập</a>
+        <a href="#">Đăng ký</a>
+        <button class="category-btn" onclick="toggleSidebar()">DANH MỤC SẢN PHẨM ☰</button>
+    </div>
+</header>
+
+
+<nav id="slideMenu" class="slide-menu">
+    <button class="category-btn-close" onclick="toggleSidebarClose()">X</button>
+    <input class="search-box" type="text" placeholder="Tìm kiếm sản phẩm">
+    <a href="/MenuItems/Yen">Yến sào</a>
+    <a href="/MenuItems/Rong">Rong nho</a>
+    <a href="/MenuItems/MyPham">Mỹ phẩm</a>
+    <a href="/MenuItems/HopQua">Hộp quà tiện lợi</a>
+    <a href="#">Hỗ trợ</a>
+</nav>
+
+<!-- Main content -->
+<main id="mainContent" class="main-content">
+    <div class="banner">BANNER</div>
+
+    <div class="grid">
+        <div class="cell" th:each="sp : ${sanphams}">
+            <h3 th:text="${sp.tensp}">Tên sản phẩm</h3>
+            <br>
+            <p>
+                Giá: <strong th:text="${sp.giaban}">0</strong>
+            </p>
+            <br>
+            <button>Chi tiết</button>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <h1>hi</h1>
+</footer>
+
+<!-- JavaScript -->
+<script>
+        function toggleSidebar() {
+        const menu = document.getElementById("slideMenu");
+        const content = document.getElementById("mainContent");
+        const buttonHide = document.querySelector(".category-btn");
+
+        menu.classList.add("open");
+        buttonHide.classList.add("hide");
+
+        content.style.marginLeft = "250px";
+    }
+
+        function toggleSidebarClose() {
+        const menu = document.getElementById("slideMenu");
+        const content = document.getElementById("mainContent");
+        const buttonHide = document.querySelector(".category-btn");
+
+        menu.classList.remove("open");
+        buttonHide.classList.remove("hide");
+
+        content.style.marginLeft = "0px";
+    }
+</script>
+</body>
+</html>

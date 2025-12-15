@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sản phẩm</title>
+</head>
+<body>
+
+<h2>Danh sách sản phẩm</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên SP</th>
+        <th>Giá bán</th>
+        <th>Mô tả</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="sp : ${sanphams}">
+        <td th:text="${sp.id_sp}"></td>
+        <td th:text="${sp.tensp}"></td>
+        <td th:text="${sp.giaban}"></td>
+        <td th:text="${sp.mota}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

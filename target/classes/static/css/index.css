@@ -1,0 +1,174 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #e6e6e6;
+}
+
+/* Header */
+.top-header {
+    background: white;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 40px 20px;
+    position: relative;
+}
+
+.logo-icon {
+    height: 60px;        /* chỉnh kích thước logo */
+    width: auto;         /* giữ đúng tỉ lệ */
+    display: block;
+    margin: 0 auto;      /* căn giữa */
+    position: absolute;
+    left: 50%;
+    top:20%;
+    transform: translateX(-50%);
+}
+
+
+.logo-text {
+    color: #c3a200;
+    font-weight: bold;
+}
+
+.search-box {
+    padding: 8px 12px;
+    border: 1px solid #bbb;
+    border-radius: 20px;
+}
+
+.auth-links {
+    margin-left: auto;
+    display: flex;
+    gap: 15px;
+    text-decoration: none;
+}
+.auth-links a {
+    border-bottom: black;
+}
+
+/* Layout */
+.layout {
+    display: flex;
+    transition: 0.3s;
+}
+
+/* Sidebar co giãn */
+.sidebar {
+    width: 60px;
+    background: #fff;
+    border-right: 1px solid #ddd;
+    transition: width 0.3s;
+}
+
+.sidebar.active {
+    width: 220px;
+}
+
+/* Nút mở menu */
+.category-btn {
+    position: fixed;
+    top: 10px;
+    left: 15px;
+    font-size: 16px;
+    background: #333333;
+    color: white;
+    font-weight: bold;
+    padding: 10px 14px;
+    cursor: pointer;
+    z-index: 2000;
+}
+
+.category-btn-close {
+    top: 10px;
+    left: 15px;
+    font-size: 20px;
+    background: #333333;
+    color: white;
+    font-weight: bold;
+    border-radius: 180px;
+    padding: 10px 14px;
+    cursor: pointer;
+    margin: 10px 10px 10px auto;
+}
+
+/* Menu slide */
+.slide-menu {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    width: 250px;
+    height: 100%;
+    background: #333;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    transition: left 0.3s ease;
+    z-index: 1500;
+}
+
+.slide-menu.open {
+    left: 0;
+}
+
+.slide-menu a {
+    padding: 15px 20px;
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+}
+
+.slide-menu a:hover {
+    background: #444;
+}
+
+.category-btn.hide {
+    display: none;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    margin-left: 0px;     /* sidebar mặc định 60px */
+    transition: margin-left 0.3s ease;
+}
+
+
+.banner {
+    background: #dcdcdc;
+    text-align: center;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* Grid sản phẩm */
+.grid {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+}
+
+.cell {
+    background: #d2ced0;
+    border: 1px solid #a5a5a5;
+    min-height: 160px;
+    font-size: 13px;
+    color: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    padding: 10px;
+    gap: 6px;
+}
+
